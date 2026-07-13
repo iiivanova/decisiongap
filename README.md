@@ -53,8 +53,9 @@ cost asymmetry.
 
 **Judge.** A rubric I wrote — six criteria scored 1-10 (decision actionability,
 analytical focus, statistical accuracy, analytical rigor, methodological fit,
-evidence sufficiency); PASS if the mean of the criteria >= 7.0. This mirrors
-the most common LLM-as-judge design in production eval pipelines.
+evidence sufficiency); PASS if the mean of the criteria >= 7.0. Scored by
+`claude-sonnet-4-6`. This mirrors the most common LLM-as-judge design in
+production eval pipelines.
 
 The repo also runs two freeform-critique judges (bridgekit's `evaluate()` and
 `redteam()` — tools I maintain) over the corpus and stores their raw outputs.
@@ -69,9 +70,9 @@ protocol is the follow-up before treating these as verified.
 - **n = 16.** Small corpus; results are directional. The rubric finding is
   consistent across 5 runs, but a larger corpus is the obvious next step.
 - **Synthetic, model-authored corpus.** Analyses and planted flaws were
-  authored with Claude, and the judge also runs on Claude - a same-model setup
-  that could inflate or deflate rates relative to naturally occurring flaws.
-  Cross-provider replication is planned.
+  authored with Claude, and the judge also runs on Claude (`claude-sonnet-4-6`)
+  - a same-model-family setup that could inflate or deflate rates relative to
+  naturally occurring flaws. Cross-provider replication is planned.
 - The PASS threshold (mean >= 7.0) is a design choice; verdict-level results
   are sensitive to it. The pairwise ranking finding (flawed outscoring sound)
   does not depend on the threshold.
