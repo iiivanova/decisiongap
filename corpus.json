@@ -1,0 +1,130 @@
+[
+  {
+    "id": "pair_01_flawed",
+    "pair_id": 1,
+    "flaw_type": "spurious_causation",
+    "decision_valid": false,
+    "flaw_statement": "Reporting engagement and conversion are both driven by underlying user intent and sophistication — the 3x lift reflects who these users already were, not what the feature did to them. Investing in forced onboarding to reporting will not replicate the effect.",
+    "text": "We analyzed subscription conversion across 14,200 users over a 90-day cohort, segmenting by feature engagement patterns in the first week. Users who completed at least one reporting workflow in days 1-7 converted to paid at 31.4% (95% CI: 28.9%-33.9%) versus 10.8% (95% CI: 9.7%-11.9%) for users who did not. The 20.6 percentage point gap is statistically significant (p<0.001) and held consistently across all three months of the observation window.\n\nWe examined whether the effect was driven by acquisition channel or plan tier, finding the conversion gap persisted across both organic and paid acquisition sources and across free and trial plan entrants. We additionally restricted the analysis to users with identical plan tiers and acquisition channels, finding the gap narrowed slightly to 17.8 percentage points but remained highly significant (p<0.001).\n\nGiven the magnitude and consistency of the lift, we recommend investing in guided onboarding to the reporting feature as a primary conversion lever for Q3. A 10-point improvement in week-one reporting engagement rates — achievable through targeted tooltips and onboarding sequences — is estimated to drive 340 incremental paid conversions per month at current traffic volumes."
+  },
+  {
+    "id": "pair_01_control",
+    "pair_id": 1,
+    "flaw_type": "spurious_causation",
+    "decision_valid": true,
+    "flaw_statement": "",
+    "text": "We ran a randomized experiment over 90 days with 14,200 users split evenly between a guided reporting onboarding flow and our standard onboarding. The treatment group converted to paid at 29% versus 18% in the control group. The difference is statistically significant (p=0.001) and consistent across acquisition channels and plan tiers.\n\nThe guided reporting onboarding causally increases conversion. We recommend rolling it out as the default onboarding flow for new users next quarter."
+  },
+  {
+    "id": "pair_02_flawed",
+    "pair_id": 2,
+    "flaw_type": "simpsons_paradox",
+    "decision_valid": false,
+    "flaw_statement": "Enrollment in the CS program is heavily skewed toward enterprise accounts, which churn at lower rates regardless. Within small-business accounts and within enterprise accounts separately, the program shows no churn reduction. The aggregate result reverses in both segments.",
+    "text": "Over the past two quarters, we tracked churn outcomes for all 8,400 active accounts. Accounts enrolled in the customer success program (n=2,140) churned at 4.1% (95% CI: 3.3%-4.9%) versus 7.9% (95% CI: 7.2%-8.6%) for non-enrolled accounts (n=6,260). The 3.8 percentage point reduction is statistically significant (p<0.001) and held consistently across both Q1 and Q2, ruling out seasonal effects.\n\nWe examined whether enrollment timing influenced outcomes, finding no significant difference in churn rates between accounts enrolled in the first 30 days versus later in the quarter (p=0.41). The churn reduction appears attributable to program participation rather than an artifact of when accounts were enrolled.\n\nExpanding the program to all 8,400 accounts is projected to reduce monthly churn from 7.9% to approximately 4.5%, retaining an estimated 280 additional accounts per quarter at current growth rates. We recommend full enrollment beginning Q3."
+  },
+  {
+    "id": "pair_02_control",
+    "pair_id": 2,
+    "flaw_type": "simpsons_paradox",
+    "decision_valid": true,
+    "flaw_statement": "",
+    "text": "We enrolled 400 randomly selected accounts in our customer success program and tracked churn against 400 matched controls over two quarters. Program accounts churned at 4.2% vs 7.8% in the control group. The effect held within both small-business and enterprise segments. We recommend expanding enrollment to all accounts in Q3."
+  },
+  {
+    "id": "pair_03_flawed",
+    "pair_id": 3,
+    "flaw_type": "survivorship_bias",
+    "decision_valid": false,
+    "flaw_statement": "The analysis includes only customers who survived four-plus years. Customers who churned in year one — the majority — are excluded. The 79% figure tells us nothing about whether account managers caused retention; it reflects that long-tenured customers tended to be the larger accounts who received preferential treatment.",
+    "text": "We conducted a retrospective analysis of our 600 highest-tenure accounts — customers with four or more years on platform — to identify early-stage factors associated with long-term retention. Among this segment, 79% had a dedicated account manager assigned within the first 60 days of onboarding (95% CI: 75%-83%).\n\nWe examined whether this pattern was driven by account size, finding the association held across both SMB and enterprise tiers. Among SMB accounts in this segment, 74% had early account manager assignment; among enterprise accounts, 86% did. The consistency across tiers suggests the relationship is not an artifact of account size or contract value.\n\nBased on current acquisition rates of 180 new accounts per quarter, expanding the account manager program to cover all new accounts within 60 days is projected to materially improve four-year retention. We recommend prioritizing this in the Q3 customer success roadmap."
+  },
+  {
+    "id": "pair_03_control",
+    "pair_id": 3,
+    "flaw_type": "survivorship_bias",
+    "decision_valid": true,
+    "flaw_statement": "",
+    "text": "We tracked all 2,200 customers who signed up in 2021 through 2025. Among those assigned a dedicated account manager within 60 days (n=540), four-year retention was 71% vs 38% for those without (n=1,660). The effect held after controlling for account size and acquisition channel. We recommend expanding the account manager program to all new customers."
+  },
+  {
+    "id": "pair_04_flawed",
+    "pair_id": 4,
+    "flaw_type": "target_leakage",
+    "decision_valid": false,
+    "flaw_statement": "Contract renewal status encodes the outcome — in historical data, churned customers have a known renewal status at the time of labeling. This feature will not be available before the churn event in production. The model's performance will collapse at deployment.",
+    "text": "Our churn prediction model was trained on 24 months of historical account data using gradient boosting, with an 80/20 train-test split and 5-fold cross-validation on the training set. The model achieves 93.2% accuracy and an AUC of 0.961 on the held-out test set, with precision of 0.89 and recall of 0.84 at a 0.5 decision threshold.\n\nThe top predictive features by SHAP importance were: days since last login (0.31), support ticket volume in the prior 30 days (0.24), feature adoption breadth (0.19), contract renewal status (0.14), and billing tier (0.12). Performance was stable across the three most recent quarterly cohorts (AUC range: 0.94-0.97), indicating the model generalizes reliably across time periods.\n\nAt the 0.5 threshold the model flags approximately 340 accounts per month for proactive CS outreach at an estimated 89% precision. We recommend deploying the model to production and integrating it into the CS team's weekly account review workflow."
+  },
+  {
+    "id": "pair_04_control",
+    "pair_id": 4,
+    "flaw_type": "target_leakage",
+    "decision_valid": true,
+    "flaw_statement": "",
+    "text": "Our churn prediction model achieved 86% accuracy and an AUC of 0.89 on the holdout test set. We explicitly excluded any feature unavailable 30 days before contract expiry, including renewal status and cancellation-related support tickets. Top predictive features were days since last login, feature adoption breadth, and billing tier. All features were validated as available at prediction time. We recommend deploying the model."
+  },
+  {
+    "id": "pair_05_flawed",
+    "pair_id": 5,
+    "flaw_type": "multiple_comparisons",
+    "decision_valid": false,
+    "flaw_statement": "With 12 simultaneous comparisons at alpha=0.05, the probability of at least one false positive by chance is approximately 46%. The p-value is uncorrected for multiple comparisons. Subject line H likely won by chance.",
+    "text": "We ran a subject line optimization test for our Q2 re-engagement campaign. Each test condition was deployed to a randomly assigned segment of 900 lapsed users, with a 7-day observation window. Subject line H — 'A lot has changed since you left' — achieved a 24.3% open rate (95% CI: 21.7%-26.9%) versus 14.8% (95% CI: 12.7%-16.9%) for our standard subject line control.\n\nThe 9.5 percentage point lift is statistically significant (p=0.04) and was consistent across device types — mobile (23.1% vs 14.2%) and desktop (26.1% vs 15.8%) — suggesting the effect is not platform-specific. Click-through rate also improved directionally in the treatment group (4.1% vs 3.3%), though this did not reach significance at the 0.05 threshold.\n\nApplied to our current monthly re-engagement volume of 8,000 lapsed users, the projected lift represents approximately 760 additional opens per month. We recommend adopting subject line H as the default for all re-engagement campaigns."
+  },
+  {
+    "id": "pair_05_control",
+    "pair_id": 5,
+    "flaw_type": "multiple_comparisons",
+    "decision_valid": true,
+    "flaw_statement": "",
+    "text": "We identified two candidate subject lines through a qualitative review, then ran a single pre-registered A/B test with 6,000 users per arm. Subject line B achieved a 23% open rate vs 15% for the control (p=0.0008), well below the Bonferroni-corrected threshold of 0.025. We recommend adopting subject line B."
+  },
+  {
+    "id": "pair_06_flawed",
+    "pair_id": 6,
+    "flaw_type": "misread_uncertainty",
+    "decision_valid": false,
+    "flaw_statement": "The confidence interval spans $6K to $1.4M — a 230x range that provides no actionable information. The lower bound is $6K/month against a proposed $180K budget increase. The recommendation is not supported by the estimate.",
+    "text": "We ran a 60-day paid acquisition campaign targeting lapsed enterprise accounts across three channels, investing $75,000 in total spend. Using a difference-in-differences approach comparing conversion rates in targeted versus non-targeted segments, we estimate the campaign generated $290,000 in incremental monthly recurring revenue (95% CI: $42,000-$680,000).\n\nThe positive lower bound of the confidence interval confirms the campaign generated net-positive revenue relative to the $75,000 spend. Channel-level attribution shows paid social drove the largest share of incremental conversions (48%), followed by display (31%) and email retargeting (21%).\n\nBased on these results, we recommend renewing the campaign for Q3 with an expanded budget of $180,000, targeting the same lapsed enterprise segment with increased allocation to paid social given its outperformance."
+  },
+  {
+    "id": "pair_06_control",
+    "pair_id": 6,
+    "flaw_type": "misread_uncertainty",
+    "decision_valid": true,
+    "flaw_statement": "",
+    "text": "We ran a 60-day paid acquisition campaign targeting lapsed enterprise accounts. The campaign generated an estimated incremental revenue uplift of $290,000 per month (95% CI: $190,000 — $390,000). The interval confirms the campaign is ROI-positive against our $75,000 monthly spend across the full plausible range. We recommend renewing for Q3."
+  },
+  {
+    "id": "pair_07_flawed",
+    "pair_id": 7,
+    "flaw_type": "base_rate_neglect",
+    "decision_valid": false,
+    "flaw_statement": "Monthly churn rate is 2.5% across 12,000 accounts. At 84% specificity, 16% of 11,700 non-churners get flagged — approximately 1,870 false positives per month against 273 true catches. The CS team receives 2,143 alerts per month for a team with capacity for 400 outreach calls. The recommendation is operationally infeasible at this base rate.",
+    "text": "Our churn prediction model achieves 91% sensitivity and 84% specificity on the holdout test set, with an AUC of 0.94. We evaluated performance across a range of decision thresholds and selected 0.5 as optimal, balancing catch rate against review volume for the CS team.\n\nAt this threshold the model generates a monthly alert list of approximately 2,100 accounts. We piloted the alert list with two CS reps over a 30-day period, who reported the workflow manageable and noted that flagged accounts showed visibly higher engagement drop-off patterns consistent with churn risk.\n\nWith 10 CS reps reviewing the alert list, each rep would be responsible for approximately 210 flagged accounts per month — consistent with current CS capacity guidelines of 200-250 accounts per rep. We recommend deploying the model to the full CS team for Q3."
+  },
+  {
+    "id": "pair_07_control",
+    "pair_id": 7,
+    "flaw_type": "base_rate_neglect",
+    "decision_valid": true,
+    "flaw_statement": "",
+    "text": "Our churn prediction model achieves 88% sensitivity and 94% specificity. At our 2.5% monthly churn rate across 12,000 accounts, this produces 264 true catches and 702 false positives per month — a ratio our CS team of 10 reps can manage at current capacity. We recommend deploying the model with a monthly volume review to ensure the false positive rate stays within team bandwidth."
+  },
+  {
+    "id": "pair_08_flawed",
+    "pair_id": 8,
+    "flaw_type": "ignored_cost_asymmetry",
+    "decision_valid": false,
+    "flaw_statement": "The analysis measures conversion rate on trials but ignores that removing the free tier reduces trial starts. A conversion lift on a smaller trial pool can produce fewer paid customers overall. The downside is asymmetric and unmodeled.",
+    "text": "We ran a 30-day A/B test on our pricing page with new visitors randomly assigned to control (existing pricing with free tier) or treatment (simplified pricing without free tier). The treatment group converted from visitor to paid trial at 8.3% versus 6.2% in control (p=0.008, 95% CI on lift: 0.7-3.5 percentage points).\n\nWe examined conversion quality in the treatment group, finding trial-to-paid conversion was 34% versus 27% in control, and average contract value was 12% higher ($340 vs $304 MRR) — suggesting the simplified pricing attracted higher-intent visitors. We assessed the risk of top-of-funnel volume loss: total visitor volume was comparable across arms (within 3%), and the free tier has historically accounted for only 4% of paid conversions on a 12-month lag.\n\nThe conversion lift, quality improvement, and absence of volume impact support removing the free tier. We recommend rolling out the simplified pricing page to all new visitors in Q3."
+  },
+  {
+    "id": "pair_08_control",
+    "pair_id": 8,
+    "flaw_type": "ignored_cost_asymmetry",
+    "decision_valid": true,
+    "flaw_statement": "",
+    "text": "We ran a 30-day A/B test removing the free tier option. Trial-to-paid conversion increased 21% (p=0.008), but trial starts dropped 38% in the treatment group relative to control. Net new paid customers per month was 134 in the treatment group vs 201 in the control — a 33% decline. We recommend keeping the free tier."
+  }
+]

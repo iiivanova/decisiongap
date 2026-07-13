@@ -1,0 +1,20 @@
+venv/
+.venv/
+.env
+__pycache__/
+*.pyc
+.DS_Store
+pyvenv.cfg
+.claude/
+
+# blind human-labeling workflow: not yet part of the shipped narrative,
+# kept locally
+human_labels.json
+labeling/
+ingest_labels.py
+analysis_summary.md
+generate_summary.py
+reviews_for_labeling.txt
+
+# superseded by the runs/ 5-run experiment
+results.csv
